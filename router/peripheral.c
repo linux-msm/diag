@@ -101,6 +101,6 @@ void peripheral_broadcast_msg_mask(struct diag_ssid_range_t *range)
 	list_for_each(item, &peripherals) {
 		peripheral = container_of(item, struct peripheral, node);
 
-		diag_cntl_send_msg_mask(peripheral, range);
+		if (range) diag_cntl_send_msg_mask(peripheral, range); else diag_cntl_send_masks(peripheral);
 	}
 }
