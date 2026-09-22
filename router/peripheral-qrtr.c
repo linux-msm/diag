@@ -54,6 +54,7 @@
 #define DIAG_INSTANCE_BASE_CDSP		256
 #define DIAG_INSTANCE_BASE_WDSP		320
 #define DIAG_INSTANCE_BASE_SOCCP	832
+#define DIAG_INSTANCE_BASE_OOB_TEE	960
 
 enum {
 	DIAG_INSTANCE_CNTL,
@@ -335,6 +336,7 @@ int peripheral_qrtr_init(void)
 	qrtr_perif_init_subsystem("cdsp", DIAG_INSTANCE_BASE_CDSP);
 	qrtr_perif_init_subsystem("wdsp", DIAG_INSTANCE_BASE_WDSP);
 	qrtr_perif_init_subsystem("soccp", DIAG_INSTANCE_BASE_SOCCP);
+	qrtr_perif_init_subsystem("oobmss", DIAG_INSTANCE_BASE_OOB_TEE);
 
 	return 0;
 }
