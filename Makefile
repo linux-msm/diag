@@ -58,6 +58,8 @@ $(SEND_DATA): $(SEND_DATA_OBJS)
 install: $(DIAG) $(SEND_DATA)
 	install -D -m 755 $(DIAG) $(DESTDIR)$(prefix)/bin/$(DIAG)
 	install -D -m 755 $(SEND_DATA) $(DESTDIR)$(prefix)/bin/$(SEND_DATA)
+	install -D -m 644 $(DIAG).service.in $(DESTDIR)$(prefix)/lib/systemd/system/$(DIAG).service
+	sed -i 's,@bindir@,$(prefix)/bin,g' $(DESTDIR)$(prefix)/lib/systemd/system/$(DIAG).service
 
 clean:
 	rm -f $(DIAG) $(OBJS) $(SEND_DATA) $(SEND_DATA_OBJS)
