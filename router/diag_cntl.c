@@ -387,6 +387,10 @@ void diag_cntl_send_msg_mask(struct peripheral *peripheral, struct diag_ssid_ran
 		range = &DUMMY_RANGE;
 		num_items = 0;
 	} else if (status == DIAG_CTRL_MASK_ALL_ENABLED) {
+		if (!range) {
+			diag_cntl_send_masks(peripheral);
+			return;
+		}
 		diag_cmd_get_msg_mask(range, &mask);
 		num_items = 1;
 	}
